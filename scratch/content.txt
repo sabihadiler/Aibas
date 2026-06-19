@@ -1,0 +1,63 @@
+<USER_REQUEST>
+Ne Yanlış Olmuş veya Eksik Kalmış?
+Sadece Kısmi Veri Gösterimi: Mevcut durumda çıktınız yalnızca serializedData kısmını getiriyor. Ancak orijinal dosyanın içindeki diğer önemli JSON elemanları ve "workflow" (iş akışı) dataları eksik kalıyor.
+İsimlendirme ve Çeviri Eksikliği: Veriyi dönüştürürken (parse ederken) eksik bir işlem yapılmış; bu nedenle verilerin isimleri veya anahtarları tam olarak ekrana yansımıyor.
+Tırnak İşareti Sorunu: Çıktının gösterim aşamasında tırnak işaretleriyle (quotes) ilgili sistemsel bir sıkıntı veya kaçış karakteri (escape character) hatası bulunuyor, bu da verinin hatalı görünmesine sebep oluyor.
+İstenilen Tam Olarak Nedir?
+Temiz JSON Formatı: Temel hedef, kompres (sıkıştırılmış) edilmiş datanın dekompres edilerek (açılarak) doğru ve okunabilir bir JSON dosyası haline getirilmesidir. Veriyi çok karmaşık bir formatla sunmanıza gerek yok, sadece standart JSON yapısına ulaşmanız yeterli görülüyor.
+Birden Fazla DTO'nun Elde Edilmesi: Gönderilen verinin içindeki Result bölümünde belli elemanlar yer alıyor. Sistem, bu bölümün altındaki ilgili DTO'ları (Data Transfer Object) eksiksiz olarak alabilmeli; üstelik burada tek bir DTO değil, birden fazla DTO bulunması bekleniyor.
+Düzeltilmesi Gereken Şeyler ve Nasıl Yapmalısınız?
+Veri Kapsamını Genişletin: Sadece serializedData bölümünü çeken mevcut kodunuzu/sisteminizi güncelleyin. Dekompres edilmiş dosyanın içindeki tüm JSON elemanlarına ve birden fazla DTO yapısına ulaşacak şekilde bir yapılandırma yapın.
+Formatlama (Gösterim) Hatalarını Giderin: Ekrana yazdırırken oluşan tırnak işareti hatasını çözün. Ayrıca verilerin isimsiz gelmesine yol açan eksik dönüştürme (çevirme) işlemini bularak düzeltin ve tüm alan adlarının (key'lerin) doğru şekilde gelmesini sağlayın.
+Hedefe Odaklanın: Dekompres edilmiş veriyi açtıktan sonra ekstra bir görsel formatlamaya boğmada
+<truncated 42166 bytes>
+ "ServiceName": "SSWIFT"
+      }
+    },
+    "TransactionInformation": {
+      "$type": "Peak.Common.Messaging.TransactionInfo, Peak.Common.Messaging",
+      "DetailCode": "SWFMSJONAY",
+      "TransactionCode": "SWFMSJONAY"
+    },
+    "Documents": {
+      "$type": "System.Collections.Generic.List`1[[Peak.Common.Messaging.DocumentInfo, Peak.Common.Messaging]], mscorlib",
+      "$values": []
+    },
+    "Extensions": {
+      "$type": "System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.Object, mscorlib]], mscorlib",
+      "WORKFLOWSTARTEDAFTERCHANGED": null
+    }
+  },
+  "Response": {
+    "$type": "Peak.Common.Messaging.ResponseMessage, Peak.Common.Messaging",
+    "ObjectID": "43222980-4d3d-f111-8170-0050569235ed",
+    "Items": {
+      "$type": "System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.Object, mscorlib]], mscorlib"
+    },
+    "Documents": {
+      "$type": "System.Collections.Generic.List`1[[Peak.Common.Messaging.DocumentInfo, Peak.Common.Messaging]], mscorlib",
+      "$values": []
+    },
+    "Extensions": {
+      "$type": "System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.Object, mscorlib]], mscorlib"
+    }
+  },
+  "Scopes": {
+    "$type": "System.Collections.Generic.List`1[[System.Object, mscorlib]], mscorlib",
+    "$values": []
+  }
+}
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-02T16:24:32+03:00.
+
+The user's current state is as follows:
+Active Document: c:\Users\sabiha\source\repos\BankTool\BankTool.UI\Views\WorkspaceView.xaml (LANGUAGE_XML)
+Cursor is on line: 1041
+Other open documents:
+- c:\Users\sabiha\source\repos\BankTool\BankTool.UI\Views\WorkspaceView.xaml (LANGUAGE_XML)
+- c:\Users\sabiha\source\repos\BankTool\BankTool.Application\Compression\DecompressService.cs (LANGUAGE_CSHARP)
+- c:\Users\sabiha\source\repos\BankTool\BankTool.Application\Comparison\CompareService.cs (LANGUAGE_CSHARP)
+- c:\Users\sabiha\source\repos\BankTool\BankTool.UI\Views\WorkspaceView.xaml.cs (LANGUAGE_CSHARP)
+</ADDITIONAL_METADATA>

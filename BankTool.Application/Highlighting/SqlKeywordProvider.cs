@@ -1,0 +1,45 @@
+﻿namespace BankTool.Application.Highlighting
+{
+    public static class SqlKeywordProvider
+    {
+        public static readonly string[] Keywords =
+        {
+            "select",
+            "from",
+            "where",
+            "and",
+            "or",
+            "union",
+            "join",
+            "on",
+            "insert",
+            "into",
+            "update",
+            "set",
+            "delete",
+            "create",
+            "procedure",
+            "begin",
+            "end",
+            "if",
+            "then",
+            "declare",
+            "cursor",
+            "open",
+            "close",
+            "fetch",
+            "while",
+            "loop",
+            "return",
+            "values",
+            "null",
+            "not",
+            "in",
+            "is",
+            "as",
+            "table",
+            "view",
+            "index"
+        };
+    }
+}

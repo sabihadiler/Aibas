@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="BankTool.API/BankTool.API.csproj" Id="4b3e6f5e-b4a0-4925-b05a-66c603c40926" />
+  <Project Path="BankTool.Application/BankTool.Application.csproj" Id="5c105812-da14-449d-9918-f5a936cc7678" />
+  <Project Path="BankTool.Domain/BankTool.Domain.csproj" Id="d262db6e-dcd6-42f6-b3b7-e6bdd7ccfaf7" />
+  <Project Path="BankTool.Persistence/BankTool.Persistence.csproj" Id="0b23e88c-39f6-4a06-9735-e02c25dc5efe" />
+  <Project Path="BankTooln.UI/BankTooln.UI.csproj" Id="b92254f4-0a87-43d0-b1c7-b863158ea7ea" />
+</Solution>

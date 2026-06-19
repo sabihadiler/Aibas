@@ -1,0 +1,1734 @@
+<UserControl x:Class="BankTooln.UI.Views.WorkspaceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="clr-namespace:BankTool.Application.Models.TreeNodes;assembly=BankTool.Application"
+             xmlns:avalonedit="http://icsharpcode.net/sharpdevelop/avalonedit"
+             Background="#F5F7FA">
+
+    <UserControl.Resources>
+        <!-- Reusable Style for Version/Credit watermark -->
+        <Style x:Key="VersionWatermarkStyle" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,12,0"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontFamily" Value="Segoe UI, Tahoma"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Text" Value="Aibas v1.0"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+            <Setter Property="TextDecorations" Value="None"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Text" Value="Crafted by Sabiha Nur Diler"/>
+                    <Setter Property="Foreground" Value="#2563EB"/>
+                    <Setter Property="TextDecorations" Value="Underline"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Premium Style for Change Navigation Buttons -->
+        <Style x:Key="ChangeNavButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#475569"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="BtnBorder" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="3" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#F8FAFC"/>
+                                <Setter Property="Foreground" Value="#1E293B"/>
+                                <Setter TargetName="BtnBorder" Property="BorderBrush" Value="#94A3B8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#F1F5F9"/>
+                                <Setter TargetName="BtnBorder" Property="BorderBrush" Value="#64748B"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="#94A3B8"/>
+                                <Setter TargetName="BtnBorder" Property="BorderBrush" Value="#E2E8F0"/>
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#F8FAFC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <TabControl x:Name="WorkspaceTabs" Grid.Row="0" Margin="4,4,4,2">
+            
+            <!-- MAIN TAB 1: FORMAT / DECOMPRESS -->
+            <TabItem Header="Format / Decompress">
+                <TabControl x:Name="InputTabControl" Margin="0" BorderThickness="0" Background="Transparent">
+                    
+                    <!-- SUB-TAB 1: INPUT -->
+                    <TabItem Header="Input">
+                        <Grid Margin="6">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <Button x:Name="FormatButton"
+                                        Content="Format"
+                                        Height="22"
+                                        Padding="12,0"
+                                        Margin="0,0,8,0"
+                                        Click="FormatButton_Click"
+                                        Background="#2563EB"
+                                        Foreground="White"
+                                        FontWeight="SemiBold"
+                                        FontSize="11"
+                                        Cursor="Hand">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="BtnBorder" 
+                                                    Background="{TemplateBinding Background}" 
+                                                    CornerRadius="3" 
+                                                    Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="BtnBorder" Property="Background" Value="#1D4ED8"/>
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter TargetName="BtnBorder" Property="Background" Value="#1E40AF"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+
+                                <Button x:Name="DecompressButton"
+                                        Content="Decompress"
+                                        Height="22"
+                                        Padding="12,0"
+                                        Click="DecompressButton_Click"
+                                        Background="#334155"
+                                        Foreground="White"
+                                        FontWeight="SemiBold"
+                                        FontSize="11"
+                                        Cursor="Hand">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="BtnBorder" 
+                                                    Background="{TemplateBinding Background}" 
+                                                    CornerRadius="3" 
+                                                    Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="BtnBorder" Property="Background" Value="#475569"/>
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter TargetName="BtnBorder" Property="Background" Value="#1E293B"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+
+                                <Button x:Name="ClearInputButton"
+                                        Content="Clear"
+                                        Height="22"
+                                        Padding="12,0"
+                                        Margin="8,0,0,0"
+                                        Click="ClearInputButton_Click"
+                                        Background="#EF4444"
+                                        Foreground="White"
+                                        FontWeight="SemiBold"
+                                        FontSize="11"
+                                        Cursor="Hand">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="BtnBorder" 
+                                                    Background="{TemplateBinding Background}" 
+                                                    CornerRadius="3" 
+                                                    Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="BtnBorder" Property="Background" Value="#DC2626"/>
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter TargetName="BtnBorder" Property="Background" Value="#B91C1C"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </StackPanel>
+
+                            <Grid Grid.Row="1">
+                                <Border Background="White"
+                                        BorderBrush="#D1D5DB"
+                                        BorderThickness="1"
+                                        CornerRadius="8">
+                                    <TextBox x:Name="InputTextBox"
+                                             AcceptsReturn="True"
+                                             AcceptsTab="True"
+                                             FontFamily="Consolas"
+                                             FontSize="14"
+                                             Padding="10"
+                                             BorderThickness="0"
+                                             VerticalScrollBarVisibility="Auto"
+                                             HorizontalScrollBarVisibility="Auto">
+                                        <TextBox.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Command="ApplicationCommands.Cut" Header="Cut"/>
+                                                <MenuItem Command="ApplicationCommands.Copy" Header="Copy"/>
+                                                <MenuItem Command="ApplicationCommands.Paste" Header="Paste"/>
+                                                <Separator/>
+                                                <MenuItem Command="ApplicationCommands.SelectAll" Header="Select All"/>
+                                            </ContextMenu>
+                                        </TextBox.ContextMenu>
+                                    </TextBox>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- SUB-TAB 2: RESULT -->
+                    <TabItem Header="Result">
+                        <Grid Margin="6">
+                            <Grid.RowDefinitions>
+                                <!-- Search & Status Toolbar Row -->
+                                <RowDefinition Height="Auto"/>
+                                <!-- XML Path Breadcrumb Row -->
+                                <RowDefinition Height="Auto"/>
+                                <!-- Main Content List Row -->
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Search Bar Row (Grid.Row="0") -->
+                            <Grid Grid.Row="0" Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Background="White"
+                                        BorderBrush="#CBD5E1"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        Height="36"
+                                        Padding="8,2">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        
+                                        <TextBlock Text="🔍" 
+                                                   Foreground="#94A3B8" 
+                                                   FontSize="14" 
+                                                   VerticalAlignment="Center" 
+                                                   Margin="4,0,8,0"
+                                                   Grid.Column="0"/>
+                                        
+                                        <TextBox x:Name="SearchTextBox"
+                                                 Grid.Column="1"
+                                                 BorderThickness="0"
+                                                 Background="Transparent"
+                                                 VerticalAlignment="Center"
+                                                 FontSize="11"
+                                                 Foreground="#1E293B"
+                                                 TextChanged="SearchTextBox_TextChanged"
+                                                 KeyDown="SearchTextBox_KeyDown"/>
+                                        
+                                        <!-- Watermark placeholder -->
+                                        <TextBlock Text="Type the information you want to search..."
+                                                   Grid.Column="1"
+                                                   Foreground="#94A3B8"
+                                                   FontSize="11"
+                                                   IsHitTestVisible="False"
+                                                   VerticalAlignment="Center"
+                                                   Margin="2,0,0,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Text, ElementName=SearchTextBox}" Value="">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+
+                                        <!-- Counter -->
+                                        <TextBlock x:Name="ResultSearchCounterText"
+                                                   Grid.Column="2"
+                                                   Foreground="#64748B"
+                                                   FontSize="11"
+                                                   FontWeight="SemiBold"
+                                                   VerticalAlignment="Center"
+                                                   Margin="8,0"
+                                                   Visibility="Collapsed"/>
+
+                                        <!-- Prev Button -->
+                                        <Button x:Name="ResultSearchPrevBtn"
+                                                Grid.Column="3"
+                                                Content="◀"
+                                                Width="22"
+                                                Height="22"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                Foreground="#475569"
+                                                FontWeight="Bold"
+                                                FontSize="10"
+                                                Cursor="Hand"
+                                                Click="ResultSearchPrevBtn_Click"
+                                                Visibility="Collapsed"/>
+
+                                        <!-- Next Button -->
+                                        <Button x:Name="ResultSearchNextBtn"
+                                                Grid.Column="4"
+                                                Content="▶"
+                                                Width="22"
+                                                Height="22"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                Foreground="#475569"
+                                                FontWeight="Bold"
+                                                FontSize="10"
+                                                Cursor="Hand"
+                                                Click="ResultSearchNextBtn_Click"
+                                                Visibility="Collapsed"/>
+                                    </Grid>
+                                </Border>
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,4,0">
+                                    <CheckBox x:Name="CopyAtClickCheckBox"
+                                              Content="Copy at Click"
+                                              IsChecked="True"
+                                              VerticalAlignment="Center"
+                                              Margin="0,0,12,0"
+                                              FontSize="11"
+                                              FontWeight="SemiBold"
+                                              Foreground="#475569"/>
+                                    <ToggleButton x:Name="TreeViewToggleBtn"
+                                                  Content="Tree View"
+                                                  Height="26"
+                                                  Padding="10,0"
+                                                  Margin="0,0,8,0"
+                                                  Background="White"
+                                                  Foreground="#1E293B"
+                                                  FontWeight="SemiBold"
+                                                  FontSize="11"
+                                                  Cursor="Hand"
+                                                  Visibility="Collapsed"
+                                                  Click="TreeViewToggleBtn_Click">
+                                        <ToggleButton.Resources>
+                                            <Style TargetType="ToggleButton">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ToggleButton">
+                                                            <Border x:Name="BtnBorder" 
+                                                                    Background="{TemplateBinding Background}" 
+                                                                    CornerRadius="4" 
+                                                                    BorderBrush="#CBD5E1" 
+                                                                    BorderThickness="1"
+                                                                    Padding="{TemplateBinding Padding}">
+                                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsChecked" Value="True">
+                                                                    <Setter TargetName="BtnBorder" Property="Background" Value="#2563EB"/>
+                                                                    <Setter Property="Foreground" Value="White"/>
+                                                                    <Setter TargetName="BtnBorder" Property="BorderBrush" Value="#2563EB"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ToggleButton.Resources>
+                                    </ToggleButton>
+
+                                    <TextBlock x:Name="StatusText"
+                                               Text="0 lines loaded."
+                                               Foreground="#64748B"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- XML Path Breadcrumb Row (Grid.Row="1") -->
+                            <Border Grid.Row="1"
+                                    Background="#EFF6FF"
+                                    BorderBrush="#BFDBFE"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="10,6"
+                                    Margin="0,0,0,8"
+                                    Visibility="Collapsed">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <TextBlock Text="Root Directory (Roots):" 
+                                               Foreground="#1D4ED8" 
+                                               FontWeight="Bold" 
+                                               FontSize="12" 
+                                               Margin="0,0,8,0"
+                                               VerticalAlignment="Center"/>
+                                    
+                                    <TextBlock x:Name="PathIndicatorText"
+                                               Grid.Column="1"
+                                               Text="The selected line's XML path and root information will be shown here."
+                                               Foreground="#1E40AF"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis"/>
+                                </Grid>
+                            </Border>
+
+                            <!-- Main List Container (Grid.Row="2") -->
+                            <Border Grid.Row="2"
+                                    Background="White"
+                                    BorderBrush="#D1D5DB"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+                                <Grid>
+                                    <ListBox x:Name="ResultLinesList"
+                                             BorderThickness="0"
+                                             Background="White"
+                                             FontFamily="Consolas"
+                                             FontSize="14"
+                                             HorizontalContentAlignment="Stretch"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                             SelectionChanged="ResultLinesList_SelectionChanged">
+                                          <ListBox.ContextMenu>
+                                              <ContextMenu>
+                                                  <MenuItem Header="Copy Row" Click="ResultLineCopy_Click"/>
+                                              </ContextMenu>
+                                          </ListBox.ContextMenu>
+                                          <ListBox.Resources>
+                                              <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#DBEAFE"/>
+                                              <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#EFF6FF"/>
+                                              <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#111827"/>
+                                          </ListBox.Resources>
+                                          <ListBox.ItemContainerStyle>
+                                             <Style TargetType="ListBoxItem">
+                                                 <Setter Property="Padding" Value="0"/>
+                                                 <Setter Property="Margin" Value="0"/>
+                                                 <Setter Property="BorderThickness" Value="0"/>
+                                                 <Setter Property="Background" Value="Transparent"/>
+                                                 <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                             </Style>
+                                         </ListBox.ItemContainerStyle>
+                                         <ListBox.ItemTemplate>
+                                             <DataTemplate>
+                                                 <Grid>
+                                                     <Grid.ColumnDefinitions>
+                                                          <ColumnDefinition Width="50"/>
+                                                          <ColumnDefinition Width="24"/>
+                                                          <ColumnDefinition Width="*"/>
+                                                      </Grid.ColumnDefinitions>
+                                                     
+                                                     <!-- Line Number Column -->
+                                                     <Border x:Name="LineNumberBorder" Grid.Column="0"
+                                                             Background="#F3F4F6"
+                                                             BorderBrush="#E5E7EB"
+                                                             BorderThickness="0,0,1,1"
+                                                             Padding="5,4">
+                                                         <TextBlock x:Name="LineNumberText" Text="{Binding LineNumber}"
+                                                                    Foreground="#6B7280"
+                                                                    TextAlignment="Right"
+                                                                    VerticalAlignment="Center"/>
+                                                     </Border>
+                                                    
+                                                    <!-- Collapsible Button Column -->
+                                                    <Border x:Name="CollapseBorder" Grid.Column="1"
+                                                            Background="#F8FAFC"
+                                                            BorderBrush="#E5E7EB"
+                                                            BorderThickness="0,0,1,1"
+                                                            Padding="2,0">
+                                                        <Button x:Name="CollapseBtn" Content="{Binding ToggleIcon}"
+                                                                Click="ToggleBlock_Click"
+                                                                Tag="{Binding}"
+                                                                Width="18"
+                                                                Height="18"
+                                                                FontSize="10"
+                                                                FontWeight="Bold"
+                                                                Background="Transparent"
+                                                                BorderThickness="0"
+                                                                Foreground="#475569"
+                                                                Cursor="Hand"
+                                                                VerticalAlignment="Center"
+                                                                HorizontalAlignment="Center">
+                                                            <Button.Style>
+                                                                <Style TargetType="Button">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsCollapsible}" Value="True">
+                                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Button.Style>
+                                                        </Button>
+                                                    </Border>
+
+                                                    <!-- Text Column -->
+                                                    <Border x:Name="TextBorder" Grid.Column="2"
+                                                            BorderBrush="#E5E7EB"
+                                                            BorderThickness="0,0,0,1"
+                                                            Padding="10,4">
+                                                        <Border.Style>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="Background" Value="Transparent"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsCollapsible}" Value="True">
+                                                                        <Setter Property="Background" Value="#F0F9FF"/>
+                                                                    </DataTrigger>
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding IsCollapsible}" Value="True"/>
+                                                                            <Condition Binding="{Binding IsCollapsed}" Value="True"/>
+                                                                        </MultiDataTrigger.Conditions>
+                                                                        <Setter Property="Background" Value="#E0F2FE"/>
+                                                                    </MultiDataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style>
+                                                         <TextBlock x:Name="DisplayTextTextBlock"
+                                                                    Tag="{Binding}"
+                                                                    Loaded="DisplayTextTextBlock_Loaded"
+                                                                    DataContextChanged="DisplayTextTextBlock_DataContextChanged"
+                                                                    FontFamily="Consolas"
+                                                                    FontSize="14"
+                                                                    TextWrapping="NoWrap"
+                                                                    VerticalAlignment="Center"
+                                                                    HorizontalAlignment="Left"
+                                                                    PreviewMouseLeftButtonDown="ResultLineTextBlock_PreviewMouseLeftButtonDown">
+                                                             <TextBlock.ContextMenu>
+                                                                 <ContextMenu>
+                                                                     <MenuItem Header="Copy" Click="ResultLineCopy_Click"/>
+                                                                 </ContextMenu>
+                                                             </TextBlock.ContextMenu>
+                                                         </TextBlock>
+                                                    </Border>
+                                                </Grid>
+                                                <DataTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding Path=IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                        <Setter TargetName="LineNumberBorder" Property="Background" Value="#E5E7EB"/>
+                                                        <Setter TargetName="LineNumberText" Property="Foreground" Value="#4B5563"/>
+                                                        <Setter TargetName="CollapseBorder" Property="Background" Value="#E5E7EB"/>
+                                                        <Setter TargetName="CollapseBtn" Property="Foreground" Value="#374151"/>
+                                                        <Setter TargetName="TextBorder" Property="Background" Value="#DBEAFE"/>
+                                                    </DataTrigger>
+                                                </DataTemplate.Triggers>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+
+                                    <!-- Tree view directory like structure for XML/JSON -->
+                                    <TreeView x:Name="ResultTreeView"
+                                              BorderThickness="0"
+                                              Background="White"
+                                              FontFamily="Consolas"
+                                              FontSize="14"
+                                              Margin="6"
+                                              Visibility="Collapsed"
+                                              SelectedItemChanged="ResultTreeView_SelectedItemChanged">
+                                        <TreeView.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Header="Copy Selected Node" Click="TreeViewContextMenuCopy_Click"/>
+                                            </ContextMenu>
+                                        </TreeView.ContextMenu>
+                                        <TreeView.Resources>
+                                            <Style TargetType="TreeViewItem">
+                                                <Setter Property="Padding" Value="4"/>
+                                                <Setter Property="Margin" Value="2"/>
+                                                <Setter Property="Foreground" Value="#1E293B"/>
+                                                <Setter Property="FontSize" Value="13"/>
+                                                <Setter Property="IsExpanded" Value="True"/>
+                                                <Style.Resources>
+                                                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#DBEAFE"/>
+                                                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#EFF6FF"/>
+                                                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#1E293B"/>
+                                                </Style.Resources>
+                                            </Style>
+
+                                            <!-- XML Node Template -->
+                                            <HierarchicalDataTemplate DataType="{x:Type models:XmlTreeNode}" ItemsSource="{Binding Children}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock x:Name="XmlKeyText" Tag="Key" Loaded="TreeTextBlock_Loaded" DataContextChanged="TreeTextBlock_DataContextChanged" FontWeight="SemiBold" Foreground="#1E293B" PreviewMouseLeftButtonDown="TreeTextBlock_PreviewMouseLeftButtonDown">
+                                                        <TextBlock.ContextMenu>
+                                                            <ContextMenu>
+                                                                <MenuItem Header="Copy" Click="TreeTextCopy_Click"/>
+                                                            </ContextMenu>
+                                                        </TextBlock.ContextMenu>
+                                                    </TextBlock>
+                                                    <TextBlock x:Name="XmlColonText" Text=" : " Foreground="#64748B"/>
+                                                    <TextBlock x:Name="XmlValueText" Tag="Value" Loaded="TreeTextBlock_Loaded" DataContextChanged="TreeTextBlock_DataContextChanged" Foreground="#2563EB" PreviewMouseLeftButtonDown="TreeTextBlock_PreviewMouseLeftButtonDown">
+                                                        <TextBlock.ContextMenu>
+                                                            <ContextMenu>
+                                                                <MenuItem Header="Copy" Click="TreeTextCopy_Click"/>
+                                                            </ContextMenu>
+                                                        </TextBlock.ContextMenu>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </HierarchicalDataTemplate>
+
+                                            <!-- JSON Node Template -->
+                                            <HierarchicalDataTemplate DataType="{x:Type models:JsonTreeNode}" ItemsSource="{Binding Children}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock x:Name="JsonKeyText" Tag="Key" Loaded="TreeTextBlock_Loaded" DataContextChanged="TreeTextBlock_DataContextChanged" FontWeight="SemiBold" Foreground="#1E293B" PreviewMouseLeftButtonDown="TreeTextBlock_PreviewMouseLeftButtonDown">
+                                                        <TextBlock.ContextMenu>
+                                                            <ContextMenu>
+                                                                <MenuItem Header="Copy" Click="TreeTextCopy_Click"/>
+                                                            </ContextMenu>
+                                                        </TextBlock.ContextMenu>
+                                                    </TextBlock>
+                                                    <TextBlock x:Name="JsonColonText" Text=" : " Foreground="#64748B"/>
+                                                    <TextBlock x:Name="JsonValueText" Tag="Value" Loaded="TreeTextBlock_Loaded" DataContextChanged="TreeTextBlock_DataContextChanged" Foreground="#10B981" PreviewMouseLeftButtonDown="TreeTextBlock_PreviewMouseLeftButtonDown">
+                                                        <TextBlock.ContextMenu>
+                                                            <ContextMenu>
+                                                                <MenuItem Header="Copy" Click="TreeTextCopy_Click"/>
+                                                            </ContextMenu>
+                                                        </TextBlock.ContextMenu>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </HierarchicalDataTemplate>
+                                        </TreeView.Resources>
+                                    </TreeView>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+                    <!-- SUB-TAB 3: TEXT VIEW -->
+                    <TabItem Header="Text View">
+                        <Grid Margin="6">
+                            <Grid.RowDefinitions>
+                                <!-- Search & Copy Toolbar -->
+                                <RowDefinition Height="Auto"/>
+                                <!-- Main content -->
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Toolbar -->
+                            <Grid Grid.Row="0" Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <Border Background="White"
+                                        BorderBrush="#CBD5E1"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        Height="36"
+                                        Padding="8,2">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        
+                                        <TextBlock Text="🔍" 
+                                                   Foreground="#94A3B8" 
+                                                   FontSize="14" 
+                                                   VerticalAlignment="Center" 
+                                                   Margin="4,0,8,0"/>
+                                        
+                                        <TextBox x:Name="ResolveSearchTextBox"
+                                                  Grid.Column="1"
+                                                  BorderThickness="0"
+                                                  Background="Transparent"
+                                                  VerticalAlignment="Center"
+                                                  FontSize="11"
+                                                  Foreground="#1E293B"
+                                                  TextChanged="ResolveSearchTextBox_TextChanged"
+                                                  KeyDown="ResolveSearchTextBox_KeyDown"/>
+                                        
+                                        <!-- Watermark placeholder -->
+                                        <TextBlock Text="Type the information you want to search..."
+                                                   Grid.Column="1"
+                                                   Foreground="#94A3B8"
+                                                   FontSize="11"
+                                                   IsHitTestVisible="False"
+                                                   VerticalAlignment="Center"
+                                                   Margin="2,0,0,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Text, ElementName=ResolveSearchTextBox}" Value="">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+
+                                        <!-- Counter -->
+                                        <TextBlock x:Name="TextViewSearchCounterText"
+                                                   Grid.Column="2"
+                                                   Foreground="#64748B"
+                                                   FontSize="11"
+                                                   FontWeight="SemiBold"
+                                                   VerticalAlignment="Center"
+                                                   Margin="8,0"
+                                                   Visibility="Collapsed"/>
+
+                                        <!-- Prev Button -->
+                                        <Button x:Name="TextViewSearchPrevBtn"
+                                                Grid.Column="3"
+                                                Content="◀"
+                                                Width="22"
+                                                Height="22"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                Foreground="#475569"
+                                                FontWeight="Bold"
+                                                FontSize="10"
+                                                Cursor="Hand"
+                                                Click="TextViewSearchPrevBtn_Click"
+                                                Visibility="Collapsed"/>
+
+                                        <!-- Next Button -->
+                                        <Button x:Name="TextViewSearchNextBtn"
+                                                Grid.Column="4"
+                                                Content="▶"
+                                                Width="22"
+                                                Height="22"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                Foreground="#475569"
+                                                FontWeight="Bold"
+                                                FontSize="10"
+                                                Cursor="Hand"
+                                                Click="TextViewSearchNextBtn_Click"
+                                                Visibility="Collapsed"/>
+                                    </Grid>
+                                </Border>
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,4,0">
+                                     <Button x:Name="ResolveSearchButton"
+                                             Content="Search"
+                                             Height="26"
+                                             Padding="10,0"
+                                             Margin="0,0,8,0"
+                                             Click="ResolveSearchButton_Click"
+                                             Background="#2563EB"
+                                             Foreground="White"
+                                             FontWeight="SemiBold"
+                                             FontSize="11"
+                                             Cursor="Hand">
+                                         <Button.Template>
+                                             <ControlTemplate TargetType="Button">
+                                                 <Border x:Name="BtnBorder" Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                                                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                 </Border>
+                                                 <ControlTemplate.Triggers>
+                                                     <Trigger Property="IsMouseOver" Value="True">
+                                                         <Setter TargetName="BtnBorder" Property="Background" Value="#1D4ED8"/>
+                                                     </Trigger>
+                                                 </ControlTemplate.Triggers>
+                                             </ControlTemplate>
+                                         </Button.Template>
+                                     </Button>
+
+                                     <Button x:Name="CopyTextBtn"
+                                            Content="Copy"
+                                            Height="26"
+                                            Padding="10,0"
+                                            Click="CopyTextBtn_Click"
+                                            Background="#475569"
+                                            Foreground="White"
+                                            FontWeight="SemiBold"
+                                            FontSize="11"
+                                            Cursor="Hand">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="BtnBorder" Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="BtnBorder" Property="Background" Value="#334155"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Single Column Content -->
+                            <Grid Grid.Row="1">
+                                <Border Background="White"
+                                        BorderBrush="#D1D5DB"
+                                        BorderThickness="1"
+                                        CornerRadius="8">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        
+                                        <Border Background="{DynamicResource PanelBrush}"
+                                                BorderBrush="#D1D5DB"
+                                                BorderThickness="0,0,0,1"
+                                                Padding="10">
+                                            <TextBlock Text="FORMATTED TEXT VIEW"
+                                                       FontWeight="Bold"
+                                                       FontSize="12"
+                                                       Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                        </Border>
+
+                                        <avalonedit:TextEditor x:Name="ResolveTextTextBox"
+                                                                Grid.Row="1"
+                                                                IsReadOnly="True"
+                                                                WordWrap="False"
+                                                                ShowLineNumbers="True"
+                                                                FontFamily="Consolas"
+                                                                FontSize="13"
+                                                                Padding="10"
+                                                                BorderThickness="0"
+                                                                VerticalScrollBarVisibility="Auto"
+                                                                HorizontalScrollBarVisibility="Auto">
+                                             <avalonedit:TextEditor.ContextMenu>
+                                                 <ContextMenu>
+                                                     <MenuItem Header="Copy" Click="TextEditorCopy_Click"/>
+                                                 </ContextMenu>
+                                             </avalonedit:TextEditor.ContextMenu>
+                                         </avalonedit:TextEditor>
+                                      </Grid>
+                                  </Border>
+                              </Grid>
+                          </Grid>
+                      </TabItem>
+                  </TabControl>
+              </TabItem>
+
+              <!-- MAIN TAB 2: COMPARE -->
+              <TabItem Header="Compare">
+                  <TabControl x:Name="CompareTabControl" Margin="0" BorderThickness="0" Background="Transparent">
+                      
+                      <!-- SUB-TAB 1: COMPARE -->
+                      <TabItem Header="Compare">
+                          <Grid Margin="6">
+                              <Grid.RowDefinitions>
+                                  <!-- Search & Action Toolbar -->
+                                  <RowDefinition Height="Auto"/>
+                                  <!-- Inputs -->
+                                  <RowDefinition Height="*"/>
+                              </Grid.RowDefinitions>
+                              <Grid.ColumnDefinitions>
+                                  <ColumnDefinition Width="*"/>
+                                  <ColumnDefinition Width="Auto"/>
+                                  <ColumnDefinition Width="*"/>
+                              </Grid.ColumnDefinitions>
+
+                              <!-- Clear Button -->
+                              <Button x:Name="ClearCompareButton"
+                                      Grid.Row="0"
+                                      Grid.Column="0"
+                                      Content="Clear"
+                                      Height="22"
+                                      Padding="12,0"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Center"
+                                      Margin="0,0,0,6"
+                                      Click="ClearCompareButton_Click"
+                                      Background="#EF4444"
+                                      Foreground="White"
+                                      FontWeight="SemiBold"
+                                      FontSize="11"
+                                      Cursor="Hand">
+                                  <Button.Template>
+                                      <ControlTemplate TargetType="Button">
+                                          <Border x:Name="BtnBorder" Background="{TemplateBinding Background}" CornerRadius="3" Padding="{TemplateBinding Padding}">
+                                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                          </Border>
+                                          <ControlTemplate.Triggers>
+                                              <Trigger Property="IsMouseOver" Value="True">
+                                                  <Setter TargetName="BtnBorder" Property="Background" Value="#DC2626"/>
+                                              </Trigger>
+                                              <Trigger Property="IsPressed" Value="True">
+                                                  <Setter TargetName="BtnBorder" Property="Background" Value="#B91C1C"/>
+                                              </Trigger>
+                                          </ControlTemplate.Triggers>
+                                      </ControlTemplate>
+                                  </Button.Template>
+                              </Button>
+
+                              <!-- Sync Scroll Toggle Button -->
+                              <ToggleButton x:Name="SyncScrollButton"
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            Width="24"
+                                            Height="24"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Margin="0,0,0,6"
+                                            IsChecked="True"
+                                            Cursor="Hand"
+                                            ToolTip="Sync Scroll"
+                                            Click="SyncScrollButton_Click">
+                                  <ToggleButton.Template>
+                                      <ControlTemplate TargetType="ToggleButton">
+                                          <Border x:Name="BtnBorder"
+                                                  Background="#F1F5F9"
+                                                  BorderBrush="#CBD5E1"
+                                                  BorderThickness="1"
+                                                  CornerRadius="12"
+                                                  SnapsToDevicePixels="True">
+                                              <Path x:Name="BtnPath"
+                                                    Data="M3.9,12C3.9,10.29 5.29,8.9 7,8.9H11V7H7A5,5 0 0,0 2,12A5,5 0 0,0 7,17H11V15.1H7C5.29,15.1 3.9,13.71 3.9,12 M8,13H16V11H8V13 M17,7H13V8.9H17C18.71,8.9 20.1,10.29 20.1,12C20.1,13.71 18.71,15.1 17,15.1H13V17H17A5,5 0 0,0 22,12A5,5 0 0,0 17,7Z"
+                                                    Fill="#64748B"
+                                                    Width="12"
+                                                    Height="12"
+                                                    Stretch="Uniform"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"/>
+                                          </Border>
+                                          <ControlTemplate.Triggers>
+                                              <!-- Checked State -->
+                                              <Trigger Property="IsChecked" Value="True">
+                                                  <Setter TargetName="BtnBorder" Property="Background" Value="#2563EB"/>
+                                                  <Setter TargetName="BtnBorder" Property="BorderBrush" Value="#2563EB"/>
+                                                  <Setter TargetName="BtnPath" Property="Fill" Value="White"/>
+                                              </Trigger>
+                                              <!-- MouseOver (Checked=False) -->
+                                              <MultiTrigger>
+                                                  <MultiTrigger.Conditions>
+                                                      <Condition Property="IsMouseOver" Value="True"/>
+                                                      <Condition Property="IsChecked" Value="False"/>
+                                                  </MultiTrigger.Conditions>
+                                                  <Setter TargetName="BtnBorder" Property="Background" Value="#E2E8F0"/>
+                                                  <Setter TargetName="BtnBorder" Property="BorderBrush" Value="#94A3B8"/>
+                                                  <Setter TargetName="BtnPath" Property="Fill" Value="#334155"/>
+                                              </MultiTrigger>
+                                              <!-- MouseOver (Checked=True) -->
+                                              <MultiTrigger>
+                                                  <MultiTrigger.Conditions>
+                                                      <Condition Property="IsMouseOver" Value="True"/>
+                                                      <Condition Property="IsChecked" Value="True"/>
+                                                  </MultiTrigger.Conditions>
+                                                  <Setter TargetName="BtnBorder" Property="Background" Value="#1D4ED8"/>
+                                                  <Setter TargetName="BtnBorder" Property="BorderBrush" Value="#1D4ED8"/>
+                                              </MultiTrigger>
+                                          </ControlTemplate.Triggers>
+                                      </ControlTemplate>
+                                  </ToggleButton.Template>
+                              </ToggleButton>
+
+                              <!-- Compare Button -->
+                              <Button x:Name="CompareButton"
+                                      Grid.Row="0"
+                                      Grid.Column="2"
+                                      Content="Compare"
+                                      Height="26"
+                                      Padding="16,0"
+                                      HorizontalAlignment="Right"
+                                      VerticalAlignment="Center"
+                                      Margin="0,0,0,6"
+                                      Click="CompareButton_Click"
+                                      Background="#2563EB"
+                                      Foreground="White"
+                                      FontWeight="Bold"
+                                      FontSize="11"
+                                      Cursor="Hand">
+                                  <Button.Template>
+                                      <ControlTemplate TargetType="Button">
+                                          <Border x:Name="BtnBorder" Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                                              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                          </Border>
+                                          <ControlTemplate.Triggers>
+                                              <Trigger Property="IsMouseOver" Value="True">
+                                                  <Setter TargetName="BtnBorder" Property="Background" Value="#1D4ED8"/>
+                                              </Trigger>
+                                              <Trigger Property="IsPressed" Value="True">
+                                                  <Setter TargetName="BtnBorder" Property="Background" Value="#1E40AF"/>
+                                              </Trigger>
+                                          </ControlTemplate.Triggers>
+                                      </ControlTemplate>
+                                  </Button.Template>
+                              </Button>
+
+                              <!-- Left Input -->
+                              <Border Grid.Row="1"
+                                      Grid.Column="0"
+                                      Background="White"
+                                      BorderBrush="#D1D5DB"
+                                      BorderThickness="1"
+                                      CornerRadius="6">
+                                  <TextBox x:Name="LeftCompareBox"
+                                           AcceptsReturn="True"
+                                           AcceptsTab="True"
+                                           FontFamily="Consolas"
+                                           FontSize="13"
+                                           Background="Transparent"
+                                           Foreground="#111827"
+                                           BorderThickness="0"
+                                           Padding="8"
+                                           VerticalScrollBarVisibility="Auto"
+                                           HorizontalScrollBarVisibility="Auto">
+                                      <TextBox.ContextMenu>
+                                          <ContextMenu>
+                                              <MenuItem Command="ApplicationCommands.Cut" Header="Cut"/>
+                                              <MenuItem Command="ApplicationCommands.Copy" Header="Copy"/>
+                                              <MenuItem Command="ApplicationCommands.Paste" Header="Paste"/>
+                                              <Separator/>
+                                              <MenuItem Command="ApplicationCommands.SelectAll" Header="Select All"/>
+                                          </ContextMenu>
+                                      </TextBox.ContextMenu>
+                                  </TextBox>
+                              </Border>
+
+                              <!-- Vertical Splitter -->
+                              <GridSplitter Grid.Row="1"
+                                            Grid.Column="1"
+                                            Width="4"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Stretch"
+                                            Background="#E2E8F0"
+                                            ShowsPreview="True"
+                                            Cursor="SizeWE"
+                                            Margin="6,0,6,0"/>
+
+                              <!-- Right Input -->
+                              <Border Grid.Row="1"
+                                      Grid.Column="2"
+                                      Background="White"
+                                      BorderBrush="#D1D5DB"
+                                      BorderThickness="1"
+                                      CornerRadius="6">
+                                  <TextBox x:Name="RightCompareBox"
+                                           AcceptsReturn="True"
+                                           AcceptsTab="True"
+                                           FontFamily="Consolas"
+                                           FontSize="13"
+                                           Background="Transparent"
+                                           Foreground="#111827"
+                                           BorderThickness="0"
+                                           Padding="8"
+                                           VerticalScrollBarVisibility="Auto"
+                                           HorizontalScrollBarVisibility="Auto">
+                                      <TextBox.ContextMenu>
+                                          <ContextMenu>
+                                              <MenuItem Command="ApplicationCommands.Cut" Header="Cut"/>
+                                              <MenuItem Command="ApplicationCommands.Copy" Header="Copy"/>
+                                              <MenuItem Command="ApplicationCommands.Paste" Header="Paste"/>
+                                              <Separator/>
+                                              <MenuItem Command="ApplicationCommands.SelectAll" Header="Select All"/>
+                                          </ContextMenu>
+                                      </TextBox.ContextMenu>
+                                  </TextBox>
+                              </Border>
+                           </Grid>
+                      </TabItem>
+
+                    <!-- SUB-TAB 2: COMPARE RESULT -->
+                    <TabItem x:Name="CompareResultTab" Header="Compare Result">
+                        <Grid Margin="6" Background="#F5F7FA">
+                            <Grid.RowDefinitions>
+                                <!-- Result Header Row -->
+                                <RowDefinition Height="Auto"/>
+                                <!-- Search Row -->
+                                <RowDefinition Height="Auto"/>
+                                <!-- Result Display Row -->
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Navigation row below inputs for Compare Result & Toggle Analysis View -->
+                            <Grid Grid.Row="0" Margin="10,6,10,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock x:Name="CompareResultTitle" 
+                                               Text="COMPARE RESULT" 
+                                               Foreground="#1E293B" 
+                                               FontSize="13" 
+                                               FontWeight="Bold" 
+                                               VerticalAlignment="Center"/>
+                                    
+                                    <!-- Change Navigation Controls (VS Git Changes Style) -->
+                                    <StackPanel x:Name="ChangeNavPanel" Orientation="Horizontal" Margin="20,0,0,0" VerticalAlignment="Center">
+                                        <Button x:Name="PrevChangeBtn"
+                                                Content="▲ Previous Change"
+                                                Click="PrevChangeBtn_Click"
+                                                Style="{StaticResource ChangeNavButtonStyle}"/>
+                                        <TextBlock x:Name="ChangeCounterText"
+                                                   Text="0 / 0"
+                                                   Foreground="#64748B"
+                                                   FontSize="11"
+                                                   FontWeight="SemiBold"
+                                                   Margin="10,0"
+                                                   VerticalAlignment="Center"/>
+                                        <Button x:Name="NextChangeBtn"
+                                                Content="▼ Next Change"
+                                                Click="NextChangeBtn_Click"
+                                                Style="{StaticResource ChangeNavButtonStyle}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <!-- Side-by-Side Toggle Button (Default Checked) -->
+                                    <ToggleButton x:Name="SideBySideBtn"
+                                                   Content="Side-by-Side"
+                                                   Height="22"
+                                                   Padding="12,0"
+                                                   Margin="0,0,4,0"
+                                                   IsChecked="True"
+                                                   Background="White"
+                                                   Foreground="#1E293B"
+                                                   FontWeight="SemiBold"
+                                                   FontSize="11"
+                                                   Cursor="Hand"
+                                                   Click="SideBySideBtn_Click">
+                                        <ToggleButton.Resources>
+                                            <Style TargetType="ToggleButton">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ToggleButton">
+                                                            <Border x:Name="BtnBorder" Background="{TemplateBinding Background}" CornerRadius="3" BorderBrush="#CBD5E1" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsChecked" Value="True">
+                                                                    <Setter TargetName="BtnBorder" Property="Background" Value="#2563EB"/>
+                                                                    <Setter Property="Foreground" Value="White"/>
+                                                                    <Setter TargetName="BtnBorder" Property="BorderBrush" Value="#2563EB"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ToggleButton.Resources>
+                                    </ToggleButton>
+
+                                    <!-- Unified View Toggle Button -->
+                                    <ToggleButton x:Name="UnifiedBtn"
+                                                   Content="Unified View"
+                                                   Height="22"
+                                                   Padding="12,0"
+                                                   Margin="0,0,4,0"
+                                                   IsChecked="False"
+                                                   Background="White"
+                                                   Foreground="#1E293B"
+                                                   FontWeight="SemiBold"
+                                                   FontSize="11"
+                                                   Cursor="Hand"
+                                                   Click="UnifiedBtn_Click">
+                                        <ToggleButton.Resources>
+                                            <Style TargetType="ToggleButton">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ToggleButton">
+                                                            <Border x:Name="BtnBorder" Background="{TemplateBinding Background}" CornerRadius="3" BorderBrush="#CBD5E1" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsChecked" Value="True">
+                                                                    <Setter TargetName="BtnBorder" Property="Background" Value="#2563EB"/>
+                                                                    <Setter Property="Foreground" Value="White"/>
+                                                                    <Setter TargetName="BtnBorder" Property="BorderBrush" Value="#2563EB"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ToggleButton.Resources>
+                                    </ToggleButton>
+
+                                    <!-- Detailed Analysis Toggle Button -->
+                                    <ToggleButton x:Name="DetailedBtn"
+                                                   Content="Detailed Analysis"
+                                                   Height="22"
+                                                   Padding="12,0"
+                                                   Background="White"
+                                                   Foreground="#1E293B"
+                                                   FontWeight="SemiBold"
+                                                   FontSize="11"
+                                                   Cursor="Hand"
+                                                   Click="DetailedBtn_Click">
+                                        <ToggleButton.Resources>
+                                            <Style TargetType="ToggleButton">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ToggleButton">
+                                                            <Border x:Name="BtnBorder" Background="{TemplateBinding Background}" CornerRadius="3" BorderBrush="#CBD5E1" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsChecked" Value="True">
+                                                                    <Setter TargetName="BtnBorder" Property="Background" Value="#2563EB"/>
+                                                                    <Setter Property="Foreground" Value="White"/>
+                                                                    <Setter TargetName="BtnBorder" Property="BorderBrush" Value="#2563EB"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ToggleButton.Resources>
+                                    </ToggleButton>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Search Row (Grid.Row="1") -->
+                            <Grid Grid.Row="1" Margin="10,0,10,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <TextBox x:Name="CompareSearchTextBox"
+                                         Grid.Column="0"
+                                         Height="30"
+                                         FontSize="12"
+                                         VerticalContentAlignment="Center"
+                                         Padding="10,0"
+                                         BorderBrush="#CBD5E1"
+                                         BorderThickness="1"
+                                         Background="White"
+                                         Foreground="#94A6B8"
+                                         FontFamily="Consolas"
+                                         KeyDown="CompareSearchTextBox_KeyDown"
+                                         GotFocus="CompareSearchTextBox_GotFocus"
+                                         LostFocus="CompareSearchTextBox_LostFocus"
+                                         Text="Search differences..."/>
+                                
+                                <Button Grid.Column="1"
+                                        Content="Search"
+                                        Height="30"
+                                        Width="80"
+                                        Margin="8,0,0,0"
+                                        Click="CompareSearchButton_Click"
+                                        Background="#2563EB"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        FontSize="12"
+                                        FontWeight="SemiBold"
+                                        Cursor="Hand">
+                                    <Button.Style>
+                                        <Style TargetType="Button">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+
+                                <Button Grid.Column="2"
+                                        Content="Clear"
+                                        Height="30"
+                                        Width="80"
+                                        Margin="6,0,0,0"
+                                        Click="CompareClearSearchButton_Click"
+                                        Background="#64748B"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        FontSize="12"
+                                        FontWeight="SemiBold"
+                                        Cursor="Hand">
+                                    <Button.Style>
+                                        <Style TargetType="Button">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                            </Grid>
+
+                            <!-- Result Panel displaying either UnifiedDiffList or DetailedDiffList (Grid.Row="2") -->
+                            <Grid Grid.Row="2" Margin="10,0,10,10">
+                                
+                                <!-- 1. UNIFIED DIFF LIST (DEFAULT VIEW) -->
+                                <Border x:Name="UnifiedDiffBorder"
+                                        Background="White"
+                                        BorderBrush="#D1D5DB"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Visibility="Collapsed">
+                                    
+                                    <ListBox x:Name="UnifiedDiffList"
+                                             BorderThickness="0"
+                                             Background="White"
+                                             FontFamily="Consolas"
+                                             FontSize="13"
+                                             HorizontalContentAlignment="Stretch"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                             ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                        <ListBox.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Header="Copy Row" Click="UnifiedDiffListContextMenu_Click"/>
+                                            </ContextMenu>
+                                        </ListBox.ContextMenu>
+                                        
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="Padding" Value="0"/>
+                                                <Setter Property="Margin" Value="0"/>
+                                                <Setter Property="BorderThickness" Value="0"/>
+                                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                                <Setter Property="Background" Value="Transparent"/>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                        
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <!-- Root Grid: accent bar + content columns + non-hit-test brightness overlay -->
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <!-- Active change accent bar (3px when active, 0 when inactive) -->
+                                                        <ColumnDefinition Width="{Binding ActiveBarWidth}"/>
+                                                        <ColumnDefinition Width="45"/>
+                                                        <ColumnDefinition Width="45"/>
+                                                        <ColumnDefinition Width="20"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <!-- Accent bar (3px, blue #2563EB, only visible on active block) -->
+                                                    <Border Grid.Column="0"
+                                                            Background="#2563EB"/>
+
+                                                    <!-- Left Line Number (shifted to col 1) -->
+                                                    <Border Grid.Column="1"
+                                                            Background="#F3F4F6"
+                                                            BorderBrush="#E5E7EB"
+                                                            BorderThickness="0,0,1,1"
+                                                            Padding="4,3">
+                                                        <TextBlock Text="{Binding LeftLineNumber}"
+                                                                   Foreground="#6B7280"
+                                                                   TextAlignment="Right"
+                                                                   VerticalAlignment="Center"/>
+                                                    </Border>
+
+                                                    <!-- Right Line Number -->
+                                                    <Border Grid.Column="2"
+                                                            Background="#F3F4F6"
+                                                            BorderBrush="#E5E7EB"
+                                                            BorderThickness="0,0,1,1"
+                                                            Padding="4,3">
+                                                        <TextBlock Text="{Binding RightLineNumber}"
+                                                                   Foreground="#6B7280"
+                                                                   TextAlignment="Right"
+                                                                   VerticalAlignment="Center"/>
+                                                    </Border>
+
+                                                    <!-- Prefix (+ or -) -->
+                                                    <Border Grid.Column="3"
+                                                            BorderBrush="#E5E7EB"
+                                                            BorderThickness="0,0,0,1"
+                                                            Background="{Binding RowBackground}"
+                                                            Padding="4,3">
+                                                        <TextBlock Text="{Binding Prefix}"
+                                                                   Foreground="{Binding TextColor}"
+                                                                   FontWeight="Bold"
+                                                                   VerticalAlignment="Center"/>
+                                                    </Border>
+
+                                                    <!-- Unified Text -->
+                                                    <Border Grid.Column="4"
+                                                            Background="{Binding RowBackground}"
+                                                            BorderBrush="#E5E7EB"
+                                                            BorderThickness="0,0,0,1"
+                                                            Padding="6,3">
+                                                        <TextBlock x:Name="UnifiedDiffText"
+                                                                   Tag="{Binding}"
+                                                                   Loaded="UnifiedDiffText_Loaded"
+                                                                   FontFamily="Consolas"
+                                                                   FontSize="11"
+                                                                   VerticalAlignment="Center"
+                                                                   TextWrapping="NoWrap"
+                                                                   HorizontalAlignment="Left"
+                                                                   PreviewMouseLeftButtonDown="UnifiedDiffText_Click">
+                                                            <TextBlock.ContextMenu>
+                                                                <ContextMenu>
+                                                                    <MenuItem Header="Copy" Click="UnifiedDiffCopy_Click"/>
+                                                                </ContextMenu>
+                                                            </TextBlock.ContextMenu>
+                                                        </TextBlock>
+                                                    </Border>
+
+                                                    <!-- Brightness overlay: 15% white over the full row, not hit-testable -->
+                                                    <Border Grid.Column="0" Grid.ColumnSpan="5"
+                                                            Background="{Binding ActiveOverlayBrush}"
+                                                            IsHitTestVisible="False"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </Border>
+
+                                <!-- 2. DETAILED ANALYSIS LIST (DETAYLI ANALİZ GÖRÜNÜMÜ) -->
+                                <Border x:Name="DetailedDiffBorder"
+                                        Background="White"
+                                        BorderBrush="#D1D5DB"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Visibility="Collapsed">
+                                                       <ListBox x:Name="DetailedDiffList"
+                                             BorderThickness="0"
+                                             Background="White"
+                                             FontFamily="Consolas"
+                                             FontSize="13"
+                                             HorizontalContentAlignment="Stretch"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                             ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                        <ListBox.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Header="Copy Row" Click="DetailedDiffListContextMenu_Click"/>
+                                            </ContextMenu>
+                                        </ListBox.ContextMenu>
+                                        
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="Padding" Value="0"/>
+                                                <Setter Property="Margin" Value="0"/>
+                                                <Setter Property="BorderThickness" Value="0"/>
+                                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                                <Setter Property="Background" Value="Transparent"/>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                        
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <!-- Root Grid: accent bar + content columns + brightness overlay -->
+                                                <Grid Background="#F8FAFC">
+                                                    <Grid.ColumnDefinitions>
+                                                        <!-- Active change accent bar -->
+                                                        <ColumnDefinition Width="{Binding ActiveBarWidth}"/>
+                                                        <ColumnDefinition Width="50"/>
+                                                        <ColumnDefinition Width="130"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <!-- Accent bar -->
+                                                    <Border Grid.Column="0" Background="#2563EB"/>
+
+                                                    <!-- Satır No Column -->
+                                                    <Border Grid.Column="1"
+                                                            Background="#F3F4F6"
+                                                            BorderBrush="#E5E7EB"
+                                                            BorderThickness="0,0,1,1"
+                                                            Padding="4,6">
+                                                        <TextBlock Text="{Binding LineNumber}"
+                                                                   Foreground="#6B7280"
+                                                                   FontWeight="Bold"
+                                                                   TextAlignment="Right"
+                                                                   VerticalAlignment="Center"/>
+                                                    </Border>
+
+                                                    <!-- Durum Badge Column (ADDED, REMOVED, REMOVED / ADDED) -->
+                                                    <Border Grid.Column="2"
+                                                            BorderBrush="#E5E7EB"
+                                                            BorderThickness="0,0,1,1"
+                                                            Padding="8,6"
+                                                            VerticalAlignment="Stretch">
+                                                        <WrapPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                            
+                                                            <!-- REMOVED Badge -->
+                                                            <Border CornerRadius="4" 
+                                                                    Padding="6,3" 
+                                                                    Margin="0,0,4,0" 
+                                                                    Background="#EF4444" 
+                                                                    Visibility="{Binding ShowRemovedBadge}"
+                                                                    VerticalAlignment="Center">
+                                                                <TextBlock Text="REMOVED" 
+                                                                           Foreground="White" 
+                                                                           FontSize="10" 
+                                                                           FontWeight="Bold"/>
+                                                            </Border>
+                                                            
+                                                            <!-- ADDED Badge -->
+                                                            <Border CornerRadius="4" 
+                                                                    Padding="6,3" 
+                                                                    Background="#22C55E" 
+                                                                    Visibility="{Binding ShowAddedBadge}"
+                                                                    VerticalAlignment="Center">
+                                                                <TextBlock Text="ADDED" 
+                                                                           Foreground="White" 
+                                                                           FontSize="10" 
+                                                                           FontWeight="Bold"/>
+                                                            </Border>
+                                                            
+                                                        </WrapPanel>
+                                                    </Border>
+
+                                                    <!-- Değişiklik Detayı Column -->
+                                                    <Border Grid.Column="3"
+                                                            BorderBrush="#E5E7EB"
+                                                            BorderThickness="0,0,0,1"
+                                                            Padding="8,4">
+                                                        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                                            
+                                                            <!-- Removed Details -->
+                                                            <TextBlock x:Name="DetailedRemovedText"
+                                                                       Tag="{Binding}"
+                                                                       Loaded="DetailedRemovedText_Loaded"
+                                                                       FontFamily="Consolas"
+                                                                       FontSize="11"
+                                                                       Visibility="{Binding ShowRemovedBadge}"
+                                                                       Margin="0,2"
+                                                                       TextWrapping="NoWrap"
+                                                                       HorizontalAlignment="Left"
+                                                                       PreviewMouseLeftButtonDown="DetailedRemovedText_Click">
+                                                                <TextBlock.ContextMenu>
+                                                                    <ContextMenu>
+                                                                        <MenuItem Header="Copy" Click="DetailedRemovedCopy_Click"/>
+                                                                    </ContextMenu>
+                                                                </TextBlock.ContextMenu>
+                                                            </TextBlock>
+
+                                                            <!-- Added Details -->
+                                                            <TextBlock x:Name="DetailedAddedText"
+                                                                       Tag="{Binding}"
+                                                                       Loaded="DetailedAddedText_Loaded"
+                                                                       FontFamily="Consolas"
+                                                                       FontSize="11"
+                                                                       Visibility="{Binding ShowAddedBadge}"
+                                                                       Margin="0,2"
+                                                                       TextWrapping="NoWrap"
+                                                                       HorizontalAlignment="Left"
+                                                                       PreviewMouseLeftButtonDown="DetailedAddedText_Click">
+                                                                <TextBlock.ContextMenu>
+                                                                    <ContextMenu>
+                                                                        <MenuItem Header="Copy" Click="DetailedAddedCopy_Click"/>
+                                                                    </ContextMenu>
+                                                                </TextBlock.ContextMenu>
+                                                            </TextBlock>
+                                                            
+                                                        </StackPanel>
+                                                    </Border>
+
+                                                    <!-- Brightness overlay -->
+                                                    <Border Grid.Column="0" Grid.ColumnSpan="4"
+                                                            Background="{Binding ActiveOverlayBrush}"
+                                                            IsHitTestVisible="False"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </Border>
+
+                                <!-- 3. SIDE-BY-SIDE DIFF LIST (YAN YANA GÖRÜNÜM) -->
+                                <Border x:Name="SideBySideBorder"
+                                        Background="White"
+                                        BorderBrush="#D1D5DB"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Visibility="Visible">
+                                    <ListBox x:Name="SideBySideDiffList"
+                                             BorderThickness="0"
+                                             Background="White"
+                                             FontFamily="Consolas"
+                                             FontSize="11"
+                                             HorizontalContentAlignment="Stretch"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                             ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                        <ListBox.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Header="Copy Row" Click="SideBySideDiffListContextMenu_Click"/>
+                                            </ContextMenu>
+                                        </ListBox.ContextMenu>
+                                        
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="Padding" Value="0"/>
+                                                <Setter Property="Margin" Value="0"/>
+                                                <Setter Property="BorderThickness" Value="0"/>
+                                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                                <Setter Property="Background" Value="Transparent"/>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <!-- Root Grid: accent bar + content columns + brightness overlay -->
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <!-- Active change accent bar -->
+                                                        <ColumnDefinition Width="{Binding ActiveBarWidth}"/>
+                                                        <ColumnDefinition Width="40"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="4"/>
+                                                        <ColumnDefinition Width="40"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <!-- Accent bar -->
+                                                    <Border Grid.Column="0" Background="#2563EB"/>
+
+                                                    <!-- Left Line Number -->
+                                                    <Border Grid.Column="1"
+                                                            Background="#F3F4F6"
+                                                            BorderBrush="#E5E7EB"
+                                                            BorderThickness="0,0,1,1"
+                                                            Padding="4,3">
+                                                        <TextBlock Text="{Binding LeftLineNumber}"
+                                                                   Foreground="#6B7280"
+                                                                   TextAlignment="Right"
+                                                                   VerticalAlignment="Center"/>
+                                                    </Border>
+
+                                                    <!-- Left Text -->
+                                                    <Border Grid.Column="2"
+                                                            Background="{Binding LeftBackground}"
+                                                            BorderBrush="#E5E7EB"
+                                                            BorderThickness="0,0,1,1"
+                                                            Padding="6,3">
+                                                        <TextBlock x:Name="SideBySideLeftText"
+                                                                   Tag="{Binding}"
+                                                                   Loaded="SideBySideLeftText_Loaded"
+                                                                   FontFamily="Consolas"
+                                                                   FontSize="11"
+                                                                   VerticalAlignment="Center"
+                                                                   TextWrapping="NoWrap"
+                                                                   HorizontalAlignment="Left"
+                                                                   PreviewMouseLeftButtonDown="SideBySideLeftText_Click">
+                                                            <TextBlock.ContextMenu>
+                                                                <ContextMenu>
+                                                                    <MenuItem Header="Copy" Click="SideBySideLeftCopy_Click"/>
+                                                                </ContextMenu>
+                                                            </TextBlock.ContextMenu>
+                                                        </TextBlock>
+                                                    </Border>
+
+                                                    <!-- Separator Column -->
+                                                    <Border Grid.Column="3"
+                                                            Background="#E2E8F0"
+                                                            BorderBrush="#E2E8F0"
+                                                            BorderThickness="0,0,1,1"/>
+
+                                                    <!-- Right Line Number -->
+                                                    <Border Grid.Column="4"
+                                                            Background="#F3F4F6"
+                                                            BorderBrush="#E5E7EB"
+                                                            BorderThickness="0,0,1,1"
+                                                            Padding="4,3">
+                                                        <TextBlock Text="{Binding RightLineNumber}"
+                                                                   Foreground="#6B7280"
+                                                                   TextAlignment="Right"
+                                                                   VerticalAlignment="Center"/>
+                                                    </Border>
+
+                                                    <!-- Right Text -->
+                                                    <Border Grid.Column="5"
+                                                            Background="{Binding RightBackground}"
+                                                            BorderBrush="#E5E7EB"
+                                                            BorderThickness="0,0,0,1"
+                                                            Padding="6,3">
+                                                        <TextBlock x:Name="SideBySideRightText"
+                                                                   Tag="{Binding}"
+                                                                   Loaded="SideBySideRightText_Loaded"
+                                                                   FontFamily="Consolas"
+                                                                   FontSize="11"
+                                                                   VerticalAlignment="Center"
+                                                                   TextWrapping="NoWrap"
+                                                                   HorizontalAlignment="Left"
+                                                                   PreviewMouseLeftButtonDown="SideBySideRightText_Click">
+                                                            <TextBlock.ContextMenu>
+                                                                <ContextMenu>
+                                                                    <MenuItem Header="Copy" Click="SideBySideRightCopy_Click"/>
+                                                                </ContextMenu>
+                                                            </TextBlock.ContextMenu>
+                                                        </TextBlock>
+                                                    </Border>
+
+                                                    <!-- Brightness overlay (spans all columns, non-hit-testable) -->
+                                                    <Border Grid.Column="0" Grid.ColumnSpan="6"
+                                                            Background="{Binding ActiveOverlayBrush}"
+                                                            IsHitTestVisible="False"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+                    
+                </TabControl>
+            </TabItem>
+
+        </TabControl>
+        
+        <!-- Global Copy Feedback Status Bar -->
+        <Border Grid.Row="1"
+                Background="#F8FAFC"
+                BorderBrush="#CBD5E1"
+                BorderThickness="0,1,0,0"
+                Padding="12,3"
+                Height="22">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="GlobalStatusText"
+                           Grid.Column="0"
+                           Text="Ready"
+                           Foreground="#64748B"
+                           FontSize="11"
+                           FontFamily="Segoe UI, Tahoma"
+                           VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1"
+                           Style="{StaticResource VersionWatermarkStyle}"
+                           PreviewMouseLeftButtonDown="LinkedInLink_MouseDown"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
