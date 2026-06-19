@@ -56,12 +56,5 @@ Projeyi yerel ortamınızda derlemek için:
 ## 🎓 Geliştirici ve Teşekkür
 Bu proje, **İstanbul Arel Üniversitesi Bilgisayar Mühendisliği** son sınıf öğrencisi **Sabiha Nur Diler** tarafından, **VakıfBank Hazine ve Dış İşlemler Uygulama Geliştirme Müdürlüğü** bünyesindeki 3 aylık uzun dönem staj sürecinde geliştirilmiştir.
 
-Staj sürecim boyunca desteklerini esirgemeyen değerli yöneticilerime ve çalışma arkadaşlarıma teşekkürlerimi sunarım:
-* **Erdal Akyıldız** (Hazine ve Dış İşlemler Uygulama Geliştirme Müdürü)
-* **Sadık Çamcı** (Teknik Müdür & Mentör)
-* **Gizem Çetin Göveç**
-* **Enes Öztaş**
-* **Bahadır Alp Yolcu**
-* **Erkan Yağmur**
-* **Göksel Çüryan**
-* Ve tüm VakıfBank Hazine ve Dış İşlemler Uygulama Geliştirme ekibi.
+Staj sürecim boyunca desteklerini esirgemeyen değerli yöneticilerime, çalışma arkadaşlarıma ve tüm VakıfBank Hazine ve Dış İşlemler Uygulama Geliştirme ekibine teşekkürlerimi sunarım.
+
